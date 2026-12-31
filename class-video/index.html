@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>강의 영상 업무 대시보드 · 녹화부터 다시보기까지</title>
+<meta name="description" content="강의 녹화, 편집, YouTube 게시, LMS 등록, 자료 제작을 한곳에서 하는 대시보드입니다.">
+<meta property="og:title" content="강의 영상 업무 대시보드 · 녹화부터 다시보기까지">
+<meta property="og:description" content="강의 녹화, 편집, YouTube 게시, LMS 등록, 자료 제작을 한곳에서 하는 대시보드입니다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://woosun.github.io/class-video/">
+<link rel="stylesheet" href="/assets/case.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="back" href="/#projects">← 포트폴리오</a><a class="brand" href="#top">강의 영상 업무 대시보드</a>
+<nav class="nav" aria-label="페이지 안"><a href="#change">달라진 일</a><a href="#how">돌아가는 방식</a><a href="#cases">문제를 푼 사례</a><a href="#stack">기술 구성</a></nav></div></header>
+<main id="top">
+<div class="hero"><div class="wrap">
+  <h1>강의 녹화부터 다시보기 등록까지 한곳에서</h1>
+  <p class="lead">수업마다 여러 앱과 사이트를 오가던 일을 Windows용 웹 대시보드로 모았습니다. YouTube 업로드 도구로 시작해 녹화, 편집, 자료 제작, LMS 등록까지 넓혔고, 기획과 화면 설계, 개발을 맡았습니다.</p>
+  <div class="acts"><a class="btn" href="#cases">문제를 푼 사례 보기</a><a class="btn ghost" href="#how">돌아가는 방식 보기</a></div>
+  <div class="frame"><div class="app"><div class="side" aria-hidden="true"><b>업무 대시보드</b><span>OBS 제어</span><span class=on>감시 폴더</span><span>YouTube</span><span>LMS 다시보기</span><span>작업 이력</span></div><div class="main"><h3>감시 폴더 · 예시반</h3><div class="scroll" tabindex="0" role="region" aria-label="감시 폴더 예시"><table class="t"><thead><tr><th>녹화 파일</th><th>편집</th><th>YouTube</th><th>요약</th></tr></thead><tbody><tr><td>1교시</td><td><span class="chip">끝남</span></td><td><span class="chip">게시됨</span></td><td><span class="chip">끝남</span></td></tr><tr><td>2교시</td><td><span class="chip">끝남</span></td><td><span class="chip">게시됨</span></td><td><span class="chip w">다시 시도</span></td></tr><tr><td>3교시</td><td><span class="chip">끝남</span></td><td><span class="chip w">올리는 중</span></td><td><span class="chip o">대기</span></td></tr><tr><td>4교시</td><td><span class="chip o">대기</span></td><td><span class="chip o">대기</span></td><td><span class="chip o">대기</span></td></tr></tbody></table></div></div></div></div>
+  <p class="cap">이 페이지의 화면은 기능을 본떠 그린 것이고, 이름과 숫자는 지어낸 자료입니다.</p>
+</div></div>
+<section id="change"><div class="wrap"><h2>달라진 일</h2><p class="sub">녹화 파일은 노트북에, 강의 정보는 여러 웹서비스에 흩어져 있었습니다.</p>
+<table class="cmp"><thead><tr><th>업무</th><th>전에는</th><th>지금은</th></tr></thead><tbody>
+<tr><td>수업 준비</td><td>근태, 폴더, 녹화 장비를 따로 확인</td><td>대시보드에서 상태를 보고 바로 조치</td></tr>
+<tr><td>영상 편집</td><td>다른 앱을 열어 작업</td><td>파형과 썸네일로 구간을 골라 새 파일 생성</td></tr>
+<tr><td>다시보기</td><td>YouTube에 올리고 LMS에 다시 등록</td><td>게시한 영상을 골라 강의 차시에 등록</td></tr>
+<tr><td>복습 자료</td><td>다른 앱과 사이트를 오가며 제작</td><td>같은 녹화본으로 요약과 인포그래픽 제작</td></tr>
+</tbody></table>
+</div></section>
+<section id="how"><div class="wrap"><h2>돌아가는 방식</h2><p class="sub">녹화본 하나로 다시보기와 복습 자료를 함께 만듭니다.</p>
+<div class="eg-how" data-eg-how>
+  <ol class="eg-scenes">
+    <li class="eg-scene" data-scene="rec"><button type="button" class="eg-tab"><span class="eg-tab-t">수업을 녹화하면</span><i class="eg-tab-bar"></i></button><p class="eg-scene-d">대시보드 → OBS → 녹화 파일.</p></li>
+    <li class="eg-scene" data-scene="post"><button type="button" class="eg-tab"><span class="eg-tab-t">다시보기를 올리면</span><i class="eg-tab-bar"></i></button><p class="eg-scene-d">녹화 파일 → 편집 → YouTube → LMS 차시.</p></li>
+    <li class="eg-scene" data-scene="sum"><button type="button" class="eg-tab"><span class="eg-tab-t">복습 자료를 만들면</span><i class="eg-tab-bar"></i></button><p class="eg-scene-d">녹화 파일 → 전사와 요약 → 요약 문서와 Slack 알림.</p></li>
+  </ol>
+  <div class="eg-bar"><p class="eg-now" aria-live="off"></p><button type="button" class="eg-pause" aria-pressed="false">멈춤</button></div>
+  <div class="eg-stage">
+    <div class="eg-col"><h4>시작</h4><div class="eg-nodes">
+      <div class="eg-node" data-n="op" style="--eg-r:1"><span>대시보드</span><small>작업 고르기</small></div>
+      <div class="eg-node" data-n="vid" style="--eg-r:2"><span>녹화 파일</span><small>감시 폴더</small></div></div></div>
+    <div class="eg-col"><h4>처리</h4><div class="eg-nodes">
+      <div class="eg-node" data-n="obs" style="--eg-r:1"><span>OBS 제어</span><small>화면, 소리, 녹화</small></div>
+      <div class="eg-node" data-n="cut" style="--eg-r:2"><span>편집</span><small>FFmpeg</small></div>
+      <div class="eg-node" data-n="ai" style="--eg-r:3"><span>전사, 요약</span><small>음성 인식, 언어 모델</small></div></div></div>
+    <div class="eg-col"><h4>내보내기</h4><div class="eg-nodes">
+      <div class="eg-node" data-n="yt" style="--eg-r:2"><span>YouTube 게시</span><small>공개 범위, 재생목록</small></div>
+      <div class="eg-node" data-n="doc" style="--eg-r:3"><span>요약 문서</span><small>인포그래픽</small></div></div></div>
+    <div class="eg-col"><h4>전달</h4><div class="eg-nodes">
+      <div class="eg-node" data-n="lmsx" style="--eg-r:2"><span>LMS 다시보기</span><small>차시에 등록</small></div>
+      <div class="eg-node" data-n="sl" style="--eg-r:3"><span>Slack</span><small>끝남, 실패 알림</small></div></div></div>
+  </div>
+</div>
+</div></section>
+<section id="cases"><div class="wrap"><h2>문제를 푼 사례</h2><p class="sub">바깥 서비스에 같은 일을 두 번 시키지 않는 데 신경 썼습니다.</p>
+<article class="case"><div><h3>요약이 실패해도 영상을 다시 올리지 않습니다</h3><p>게시와 요약을 한 덩어리로 다시 돌리면 같은 영상이 두 번 올라갑니다. 단계마다 시도와 결과를 따로 저장했습니다.</p><p>다시 시도할 때는 실패한 요약만 돌립니다. 앱을 다시 켜도 이력을 보고 중단된 작업을 가려냅니다.</p></div>
+<div class="proof"><h4>실패한 단계만 다시</h4><div class="pr wide"><span>YouTube 게시</span><b>그대로</b></div><div class="pr wide"><span>LMS 등록</span><b>그대로</b></div><div class="pr wide"><span>요약</span><b>다시 실행</b></div><p class="basis">다시 시도하기 전에 버전과 요청 번호를 확인해, 같은 시도가 겹치지 않게 합니다.</p></div></article>
+<article class="case"><div><h3>영상을 겹쳐 골라도 순서대로 한 번씩만 등록합니다</h3><p>강의 차시 하나에 영상을 여러 개 넣을 때 같은 영상을 두 번 고르는 일이 있습니다.</p><p>처음 나온 순서를 지키면서 겹친 것만 뺍니다.</p></div>
+<div class="proof"><h4>순서는 지키고 겹친 것만 빼기</h4><div class="pr wide"><span>고른 순서</span><b>A, B, A, C</b></div><div class="pr wide"><span>등록한 순서</span><b>A, B, C</b></div><p class="basis">한 번의 등록 요청 안에서 적용합니다.</p></div></article>
+<article class="case"><div><h3>원본을 건드리지 않고 편집합니다</h3><p>쉬는 시간을 지정하면 남길 구간을 계산해 새 파일을 만듭니다. 원본 녹화본은 그대로 남습니다.</p><p>여러 파일을 이을 때는 형식이 맞는지 먼저 검사하고, 맞으면 다시 인코딩하지 않고 합칩니다.</p></div>
+<div class="proof"><h4>편집 결과는 언제나 새 파일</h4><div class="pr wide"><span>원본</span><b>그대로 보관</b></div><div class="pr wide"><span>구간 삭제, 합치기</span><b>새 파일로</b></div><p class="basis">형식이 맞지 않는 파일은 합치기 전에 걸러냅니다.</p></div></article>
+</div></section>
+<section id="stack"><div class="wrap"><h2>기술 구성</h2><p class="sub">녹화 장비와 파일을 직접 다뤄야 해서 업무용 Windows 노트북에서 돌립니다.</p>
+<dl class="stack"><dt>웹</dt><dd>Python, Flask-SocketIO</dd><dt>작업 이력</dt><dd>SQLite</dd><dt>녹화와 편집</dt><dd>OBS, FFmpeg</dd><dt>바깥 서비스</dt><dd>YouTube Data API, Selenium, Playwright, Slack</dd><dt>전사</dt><dd>Whisper</dd></dl>
+</div></section>
+<div class="wrap foot"><a class="btn" href="/#projects">← 포트폴리오로 돌아가기</a><a class="btn ghost" href="/student-management/">다음: 학생관리시스템 →</a></div>
+</main>
+<footer><div class="wrap">강의 영상 업무 대시보드 · 기획, 설계, 개발</div></footer>
+<script type="application/json" id="flow-scenes">{"rec": [{"e": [["op", "obs"]], "t": "화면과 소리를 확인하고 녹화를 시작합니다."}, {"e": [["obs", "vid"]], "t": "수업이 끝나면 녹화 파일이 감시 폴더에 쌓입니다."}], "post": [{"e": [["vid", "cut"]], "t": "쉬는 시간을 지정하면 남길 구간만 새 파일로 만듭니다. 원본은 그대로 둡니다."}, {"e": [["cut", "yt"]], "t": "공개 범위와 재생목록을 골라 게시합니다."}, {"e": [["yt", "lmsx"]], "t": "영상을 LMS의 강의 차시에 등록합니다."}], "sum": [{"e": [["vid", "ai"]], "t": "같은 녹화 파일을 글자로 바꾸고 요약합니다."}, {"e": [["ai", "doc"]], "t": "요약 문서와 인포그래픽을 만듭니다."}, {"e": [["doc", "sl"]], "t": "결과를 Slack으로 알립니다."}]}</script>
+<script src="/assets/flow.js"></script>
+</body>
+</html>
