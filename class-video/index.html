@@ -14,7 +14,7 @@
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="back" href="/#projects">← 포트폴리오</a><a class="brand" href="#top">강의 영상 업무 대시보드</a>
-<nav class="nav" aria-label="페이지 안"><a href="#change">달라진 일</a><a href="#how">돌아가는 방식</a><a href="#cases">문제를 푼 사례</a><a href="#stack">기술 구성</a></nav></div></header>
+<nav class="nav" aria-label="페이지 안"><a href="#change">달라진 일</a><a href="#how">돌아가는 방식</a><a href="#models">도구를 고른 이유</a><a href="#cases">문제를 푼 사례</a><a href="#stack">기술 구성</a></nav></div></header>
 <main id="top">
 <div class="hero"><div class="wrap">
   <h1>강의 녹화부터 다시보기 등록까지 한곳에서</h1>
@@ -36,7 +36,7 @@
   <ol class="eg-scenes">
     <li class="eg-scene" data-scene="rec"><button type="button" class="eg-tab"><span class="eg-tab-t">수업을 녹화하면</span><i class="eg-tab-bar"></i></button><p class="eg-scene-d">대시보드 → OBS → 녹화 파일.</p></li>
     <li class="eg-scene" data-scene="post"><button type="button" class="eg-tab"><span class="eg-tab-t">다시보기를 올리면</span><i class="eg-tab-bar"></i></button><p class="eg-scene-d">녹화 파일 → 편집 → YouTube → LMS 차시.</p></li>
-    <li class="eg-scene" data-scene="sum"><button type="button" class="eg-tab"><span class="eg-tab-t">복습 자료를 만들면</span><i class="eg-tab-bar"></i></button><p class="eg-scene-d">녹화 파일 → 전사와 요약 → 요약 문서와 Slack 알림.</p></li>
+    <li class="eg-scene" data-scene="sum"><button type="button" class="eg-tab"><span class="eg-tab-t">복습 자료를 만들면</span><i class="eg-tab-bar"></i></button><p class="eg-scene-d">녹화 파일 → 받아쓰기와 요약 → 요약 문서와 Slack 알림.</p></li>
   </ol>
   <div class="eg-bar"><p class="eg-now" aria-live="off"></p><button type="button" class="eg-pause" aria-pressed="false">멈춤</button></div>
   <div class="eg-stage">
@@ -46,31 +46,41 @@
     <div class="eg-col"><h4>처리</h4><div class="eg-nodes">
       <div class="eg-node" data-n="obs" style="--eg-r:1"><span>OBS 제어</span><small>화면, 소리, 녹화</small></div>
       <div class="eg-node" data-n="cut" style="--eg-r:2"><span>편집</span><small>FFmpeg</small></div>
-      <div class="eg-node" data-n="ai" style="--eg-r:3"><span>전사, 요약</span><small>음성 인식, 언어 모델</small></div></div></div>
+      <div class="eg-node" data-n="ai" style="--eg-r:3"><span>받아쓰기, 요약</span><small>YAP 서버, 언어 모델</small></div></div></div>
     <div class="eg-col"><h4>내보내기</h4><div class="eg-nodes">
       <div class="eg-node" data-n="yt" style="--eg-r:2"><span>YouTube 게시</span><small>공개 범위, 재생목록</small></div>
       <div class="eg-node" data-n="doc" style="--eg-r:3"><span>요약 문서</span><small>인포그래픽</small></div></div></div>
     <div class="eg-col"><h4>전달</h4><div class="eg-nodes">
       <div class="eg-node" data-n="lmsx" style="--eg-r:2"><span>LMS 다시보기</span><small>차시에 등록</small></div>
-      <div class="eg-node" data-n="sl" style="--eg-r:3"><span>Slack</span><small>끝남, 실패 알림</small></div></div></div>
+      <div class="eg-node" data-n="sl" style="--eg-r:3"><span>Slack</span><small>요약 완료 알림</small></div></div></div>
   </div>
 </div>
+</div></section>
+<section id="models"><div class="wrap"><h2>도구를 고른 이유</h2><p class="sub">자주 바뀌는 바깥 서비스에 기대는 일이 많아, 멈추지 않는 쪽을 먼저 골랐습니다.</p>
+<article class="case"><div><h3>YouTube에는 공식 API로 올립니다</h3><p>브라우저를 자동으로 조작하는 방식은 더 빨리 올려 보려고 만들었습니다. 하지만 YouTube 화면이 바뀌면 멈출 수 있습니다.</p><p>그래서 공식 API를 기본으로 쓰고, 브라우저 방식은 필요할 때만 고르는 실험 기능으로 남겼습니다.</p></div>
+<div class="proof"><h4>안정적인 쪽을 기본으로</h4><div class="pr wide"><span>YouTube Data API</span><b>기본</b></div><div class="pr wide"><span>브라우저 자동 조작</span><b>실험 기능</b></div><p class="basis">두 방식의 속도를 따로 잰 수치는 없습니다.</p></div></article>
+<article class="case"><div><h3>LMS에서 브라우저는 로그인에만 씁니다</h3><p>등록은 API로 합니다. API 로그인이 안 될 때만 보이지 않는 브라우저로 로그인해 인증을 받고, 등록은 다시 API로 합니다.</p><p>성공했다는 답도 그대로 믿지 않습니다. 등록한 차시를 다시 읽어 영상이 맞는지 봅니다.</p></div>
+<div class="proof"><h4>등록한 뒤 다시 읽어 확인</h4><div class="pr wide"><span>영상이 맞으면</span><b>완료</b></div><div class="pr wide"><span>확인되지 않으면</span><b>「확인 필요」로 남김</b></div><p class="basis">확인되지 않은 등록을 자동으로 다시 시도하지 않아, 같은 영상이 두 번 들어가는 일을 막습니다.</p></div></article>
+<article class="case"><div><h3>음성 인식은 따로 만든 YAP 서버에 맡깁니다</h3><p>여러 도구에 음성 인식을 따로 넣지 않으려고 YAP 서버로 모았습니다. 노트북은 영상에서 소리만 뽑아 보내고 글을 돌려받습니다.</p><p>요약만 다시 만들 때는 전에 받아쓴 글을 씁니다. 파일 이름이 아니라 내용과 인식 설정이 같은지 보고 판단합니다.</p></div>
+<div class="proof"><h4>받아쓰기는 한 번만</h4><div class="pr wide"><span>내용과 설정이 같음</span><b>받아쓴 글 다시 사용</b></div><div class="pr wide"><span>하나라도 다름</span><b>새로 받아쓰기</b></div><p class="basis">YAP이 Apple 음성 인식을 쓰는 까닭은 <a href="/yap/#models">YAP 페이지</a>에 있습니다.</p></div></article>
+<article class="case"><div><h3>요약 모델은 하나로 묶어 두지 않았습니다</h3><p>먼저 쓸 모델과 예비 모델을 정해 두고, 하나가 실패하면 다음 모델로 넘어갑니다.</p><p>긴 강의는 나눠 요약한 뒤 합칩니다. 일부만 요약됐으면 완성본으로 저장하지 않고 실패로 처리합니다.</p></div>
+<div class="proof"><h4>한 모델이 멈춰도 이어서</h4><div class="pr wide"><span>먼저 쓸 모델 실패</span><b>예비 모델로</b></div><div class="pr wide"><span>일부만 요약됨</span><b>실패로 처리</b></div><p class="basis">실패한 요약은 작업 이력에서 다시 시도할 수 있습니다.</p></div></article>
 </div></section>
 <section id="cases"><div class="wrap"><h2>문제를 푼 사례</h2><p class="sub">바깥 서비스에 같은 일을 두 번 시키지 않는 데 신경 썼습니다.</p>
 <article class="case"><div><h3>요약이 실패해도 영상을 다시 올리지 않습니다</h3><p>게시와 요약을 한 덩어리로 다시 돌리면 같은 영상이 두 번 올라갑니다. 단계마다 시도와 결과를 따로 저장했습니다.</p><p>다시 시도할 때는 실패한 요약만 돌립니다. 앱을 다시 켜도 이력을 보고 중단된 작업을 가려냅니다.</p></div>
 <div class="proof"><h4>실패한 단계만 다시</h4><div class="pr wide"><span>YouTube 게시</span><b>그대로</b></div><div class="pr wide"><span>LMS 등록</span><b>그대로</b></div><div class="pr wide"><span>요약</span><b>다시 실행</b></div><p class="basis">다시 시도하기 전에 버전과 요청 번호를 확인해, 같은 시도가 겹치지 않게 합니다.</p></div></article>
 <article class="case"><div><h3>영상을 겹쳐 골라도 순서대로 한 번씩만 등록합니다</h3><p>강의 차시 하나에 영상을 여러 개 넣을 때 같은 영상을 두 번 고르는 일이 있습니다.</p><p>처음 나온 순서를 지키면서 겹친 것만 뺍니다.</p></div>
 <div class="proof"><h4>순서는 지키고 겹친 것만 빼기</h4><div class="pr wide"><span>고른 순서</span><b>A, B, A, C</b></div><div class="pr wide"><span>등록한 순서</span><b>A, B, C</b></div><p class="basis">한 번의 등록 요청 안에서 적용합니다.</p></div></article>
-<article class="case"><div><h3>원본을 건드리지 않고 편집합니다</h3><p>쉬는 시간을 지정하면 남길 구간을 계산해 새 파일을 만듭니다. 원본 녹화본은 그대로 남습니다.</p><p>여러 파일을 이을 때는 형식이 맞는지 먼저 검사하고, 맞으면 다시 인코딩하지 않고 합칩니다.</p></div>
-<div class="proof"><h4>편집 결과는 언제나 새 파일</h4><div class="pr wide"><span>원본</span><b>그대로 보관</b></div><div class="pr wide"><span>구간 삭제, 합치기</span><b>새 파일로</b></div><p class="basis">형식이 맞지 않는 파일은 합치기 전에 걸러냅니다.</p></div></article>
+<article class="case"><div><h3>원본을 건드리지 않고 편집합니다</h3><p>쉬는 시간을 지정하면 남길 구간을 계산해 새 파일을 만듭니다. 원본 녹화본은 그대로 남습니다.</p><p>자르고 이을 때 다시 인코딩하지 않아 화질이 그대로이고 빨리 끝납니다. 대신 자르는 지점이 조금 어긋날 수 있어, 쉬는 시간을 덜어내는 데 씁니다.</p></div>
+<div class="proof"><h4>편집 결과는 언제나 새 파일</h4><div class="pr wide"><span>원본</span><b>그대로 보관</b></div><div class="pr wide"><span>구간 삭제, 합치기</span><b>새 파일로</b></div><p class="basis">형식이 다른 파일은 합치기 전에 걸러냅니다.</p></div></article>
 </div></section>
 <section id="stack"><div class="wrap"><h2>기술 구성</h2><p class="sub">녹화 장비와 파일을 직접 다뤄야 해서 업무용 Windows 노트북에서 돌립니다.</p>
-<dl class="stack"><dt>웹</dt><dd>Python, Flask-SocketIO</dd><dt>작업 이력</dt><dd>SQLite</dd><dt>녹화와 편집</dt><dd>OBS, FFmpeg</dd><dt>바깥 서비스</dt><dd>YouTube Data API, Selenium, Playwright, Slack</dd><dt>전사</dt><dd>Whisper</dd></dl>
+<dl class="stack"><dt>웹</dt><dd>Python, Flask-SocketIO</dd><dt>작업 이력</dt><dd>SQLite. 각자 PC에 설치해 쓰므로 DB 서버를 따로 띄우지 않음</dd><dt>녹화와 편집</dt><dd>OBS, FFmpeg</dd><dt>바깥 서비스</dt><dd>YouTube Data API, Selenium, Playwright, Slack</dd><dt>음성 인식</dt><dd><a href="/yap/#models">YAP 서버</a> (Apple Speech)</dd></dl>
 </div></section>
 <div class="wrap foot"><a class="btn" href="/#projects">← 포트폴리오로 돌아가기</a><a class="btn ghost" href="/student-management/">다음: 학생관리시스템 →</a></div>
 </main>
 <footer><div class="wrap">강의 영상 업무 대시보드 · 기획, 설계, 개발</div></footer>
-<script type="application/json" id="flow-scenes">{"rec": [{"e": [["op", "obs"]], "t": "화면과 소리를 확인하고 녹화를 시작합니다."}, {"e": [["obs", "vid"]], "t": "수업이 끝나면 녹화 파일이 감시 폴더에 쌓입니다."}], "post": [{"e": [["vid", "cut"]], "t": "쉬는 시간을 지정하면 남길 구간만 새 파일로 만듭니다. 원본은 그대로 둡니다."}, {"e": [["cut", "yt"]], "t": "공개 범위와 재생목록을 골라 게시합니다."}, {"e": [["yt", "lmsx"]], "t": "영상을 LMS의 강의 차시에 등록합니다."}], "sum": [{"e": [["vid", "ai"]], "t": "같은 녹화 파일을 글자로 바꾸고 요약합니다."}, {"e": [["ai", "doc"]], "t": "요약 문서와 인포그래픽을 만듭니다."}, {"e": [["doc", "sl"]], "t": "결과를 Slack으로 알립니다."}]}</script>
+<script type="application/json" id="flow-scenes">{"rec": [{"e": [["op", "obs"]], "t": "화면과 소리를 확인하고 녹화를 시작합니다."}, {"e": [["obs", "vid"]], "t": "수업이 끝나면 녹화 파일이 감시 폴더에 쌓입니다."}], "post": [{"e": [["vid", "cut"]], "t": "쉬는 시간을 지정하면 남길 구간만 새 파일로 만듭니다. 원본은 그대로 둡니다."}, {"e": [["cut", "yt"]], "t": "공개 범위와 재생목록을 골라 게시합니다."}, {"e": [["yt", "lmsx"]], "t": "영상을 LMS의 강의 차시에 등록합니다."}], "sum": [{"e": [["vid", "ai"]], "t": "같은 녹화 파일을 글자로 바꾸고 요약합니다."}, {"e": [["ai", "doc"]], "t": "요약 문서와 인포그래픽을 만듭니다."}, {"e": [["doc", "sl"]], "t": "요약이 끝나면 Slack으로 알립니다."}]}</script>
 <script src="/assets/flow.js"></script>
 </body>
 </html>
