@@ -25,6 +25,8 @@ Then open `http://localhost:8000`.
 ```text
 .
 ├── index.html
+├── resource-manager/
+│   └── index.html
 ├── assets/
 │   ├── style.css
 │   └── script.js
