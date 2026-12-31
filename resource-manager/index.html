@@ -20,7 +20,8 @@ a:focus-visible { outline:2px solid var(--green); outline-offset:3px; }
 .wrap { max-width:1080px; margin:0 auto; padding:0 28px; }
 .top { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.94); border-bottom:1px solid var(--line); }
 .top .wrap { height:60px; display:flex; align-items:center; }
-.brand { font-weight:700; text-decoration:none; }
+.brand { font-weight:700; text-decoration:none; white-space:nowrap; }
+.back { font-size:14px; font-weight:600; text-decoration:none; white-space:nowrap; border:1px solid var(--line); border-radius:8px; padding:7px 12px; margin-right:16px; } .back:hover { border-color:var(--ink); }
 .nav { display:flex; gap:22px; font-size:14px; color:var(--soft); margin-left:auto; }
 .nav a { text-decoration:none; } .nav a:hover { color:var(--green); }
 .btn { display:inline-block; font-size:15px; font-weight:600; padding:10px 18px; border-radius:8px; border:1px solid var(--ink); background:var(--ink); color:#fff; text-decoration:none; }
@@ -174,7 +175,7 @@ footer { margin-top:96px; border-top:1px solid var(--line); padding:26px 0 40px;
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="#top">Resource Manager</a>
+<header class="top"><div class="wrap"><a class="back" href="/#projects">← 포트폴리오</a><a class="brand" href="#top">Resource Manager</a>
 <nav class="nav" aria-label="페이지 안"><a href="#change">달라진 일</a><a href="#screens">주요 화면</a><a href="#how">돌아가는 방식</a><a href="#cases">문제를 푼 사례</a><a href="#stack">기술 구성</a></nav></div></header>
 <main id="top">
 <div class="hero"><div class="wrap">
@@ -251,9 +252,9 @@ footer { margin-top:96px; border-top:1px solid var(--line); padding:26px 0 40px;
 </div></section>
 
 <section id="stack"><div class="wrap"><h2>기술 구성</h2><p class="sub">웹과 역할별 워커 6개를 Docker Compose로 운영했습니다.</p>
-<dl class="stack"><dt>웹</dt><dd>Python, Flask</dd><dt>자료</dt><dd>PostgreSQL 16</dd><dt>AWS</dt><dd>IAM, Cost Explorer, CloudTrail, aws-nuke</dd><dt>AI 서비스</dt><dd>OpenAI, OpenRouter 키 발급과 회수</dd><dt>운영</dt><dd>Docker Compose</dd></dl></div></section>
+<dl class="stack"><dt>웹</dt><dd>Python, Flask</dd><dt>자료</dt><dd>PostgreSQL 16</dd><dt>AWS</dt><dd>IAM, Cost Explorer, CloudTrail, aws-nuke</dd><dt>AI 서비스</dt><dd>OpenAI, OpenRouter 키 발급과 회수</dd><dt>운영</dt><dd>Docker Compose</dd></dl><div class="acts"><a class="btn" href="/#projects">← 포트폴리오로 돌아가기</a></div></div></section>
 </main>
-<footer><div class="wrap">Resource Manager · 설계, 개발, 운영 · <a href="/">다른 작업 보기</a></div></footer>
+<footer><div class="wrap">Resource Manager · 설계, 개발, 운영</div></footer>
 <script>
 
 (function () {
