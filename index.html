@@ -72,18 +72,18 @@
           <h2>Skills</h2>
 
           <div class="skill-group">
-            <h3>Language</h3>
-            <p>Python · TypeScript · JavaScript · Shell</p>
+            <h3>Language &amp; Framework</h3>
+            <p>Python · Flask · TypeScript · JavaScript · Shell</p>
           </div>
 
           <div class="skill-group">
             <h3>Infrastructure</h3>
-            <p>AWS · Docker · Kubernetes · Proxmox · Cloudflare</p>
+            <p>AWS · Docker · Kubernetes · Argo CD · Proxmox · Cloudflare</p>
           </div>
 
           <div class="skill-group">
             <h3>Data & Ops</h3>
-            <p>PostgreSQL · Redis · GitHub Actions · GitOps</p>
+            <p>PostgreSQL · MariaDB · Redis · GitHub Actions · GitOps</p>
           </div>
 
           <div class="skill-group">
@@ -109,10 +109,10 @@
             </div>
 
             <ul class="bullet-list">
-              <li>출결, 학생 상태, 리소스 요청 등 반복적인 운영 흐름을 자동화하고 관리 도구로 통합</li>
-              <li>AWS 계정, API 키, 비용, 권한 등 교육용 클라우드 리소스의 발급과 회수 흐름 개선</li>
+              <li>출결, 학생 상태, 문의 확인 등 반복적인 운영 흐름을 자동화하고 한 화면과 알림으로 통합</li>
+              <li>교육용 AWS 계정과 AI 서비스 키의 배정, 비용 확인, 회수, 월 정산을 한 시스템으로 연결</li>
               <li>수작업 보고를 줄이기 위해 일일·주간 리포트 및 상태 집계 자동화</li>
-              <li>운영 장애가 발생했을 때 원인을 빠르게 확인할 수 있도록 로그와 상태 확인 체계 개선</li>
+              <li>학생관리시스템에 자동 테스트와 GitOps 배포를 갖춰 운영 중에도 자주 고쳐 배포</li>
               <li>LLM과 OCR을 활용해 문서 처리, 과제 확인, 평가 보조 작업 자동화</li>
             </ul>
           </article>
@@ -123,14 +123,14 @@
 
           <article class="work-item">
             <div class="work-title">
-              <h3>교육 운영 자동화 시스템</h3>
+              <h3>학생관리시스템</h3>
               <span>Operations Automation</span>
             </div>
             <p>
-              여러 화면과 수기 확인에 흩어져 있던 출결·학생 상태·요청 처리 흐름을
-              한곳에서 확인하고 처리할 수 있도록 자동화 및 관리 기능을 구성했습니다.
+              온라인 교실의 접속 상태, 출결 시트, 학생명단, LMS 문의를 자동으로 모아
+              한 화면과 알림으로 보여 줍니다. 출결은 5분마다, 새 문의는 1분마다 확인합니다.
             </p>
-            <p class="tech">Python · API · PostgreSQL · Redis</p>
+            <p class="tech">Python · Flask · MariaDB · Redis · Kubernetes · Argo CD</p>
           </article>
 
           <article class="work-item">
@@ -139,11 +139,35 @@
               <span>Cloud Operations</span>
             </div>
             <p>
-              교육용 AWS 계정과 비용, 권한, 사용 기간을 관리하고
-              반복적인 발급·회수·비용 확인 절차를 단순화하는 운영 흐름을 구축했습니다.
+              교육용 AWS 계정과 AI 서비스 키를 팀별로 배정하고 비용 확인, 회수, 정산까지 잇습니다.
+              비용 조회를 대표 계정으로 묶어 하루 조회 대상을 65개에서 6개로 줄였습니다.
             </p>
-            <p class="tech">AWS · Organizations · Cost Explorer · IAM</p>
+            <p class="tech">Python · Flask · PostgreSQL · Docker Compose · AWS</p>
             <p class="tech"><a href="/resource-manager/">자세히 보기 →</a></p>
+          </article>
+
+          <article class="work-item">
+            <div class="work-title">
+              <h3>YAP 자막 · 요약 서버</h3>
+              <span>Media Processing</span>
+            </div>
+            <p>
+              긴 강의 영상과 회의 녹음을 자막과 요약으로 바꿉니다. 여러 도구에서 반복하던 처리를
+              공통 API로 모으고, 음성을 로컬에서 인식해 외부 음성 인식 API 비용을 줄였습니다.
+            </p>
+            <p class="tech">Python · Flask-SocketIO · FFmpeg · yt-dlp · Gemini</p>
+          </article>
+
+          <article class="work-item">
+            <div class="work-title">
+              <h3>교육 운영 통합 업무 대시보드</h3>
+              <span>Desktop Workflow</span>
+            </div>
+            <p>
+              강의 녹화, 영상 편집과 게시, LMS 다시보기 등록, 강의 자료 제작을 한곳에서 처리하는
+              Windows용 웹 대시보드입니다. 요약이 실패해도 영상을 다시 게시하지 않습니다.
+            </p>
+            <p class="tech">Python · Flask-SocketIO · SQLite · OBS · Playwright</p>
           </article>
 
           <article class="work-item">
@@ -156,18 +180,6 @@
               대량의 반복 작업을 사람이 직접 확인하는 시간을 줄이는 방향으로 개선했습니다.
             </p>
             <p class="tech">OCR · LLM · Worker · Python</p>
-          </article>
-
-          <article class="work-item">
-            <div class="work-title">
-              <h3>운영 모니터링 · 배포 상태 확인</h3>
-              <span>Observability</span>
-            </div>
-            <p>
-              복잡한 모니터링 도구를 늘리는 대신 필요한 로그, 상태, 배포 정보를
-              빠르게 확인할 수 있는 가벼운 대시보드 구성을 선호합니다.
-            </p>
-            <p class="tech">Logs · Metrics · GitHub Actions · GitOps</p>
           </article>
         </section>
 
