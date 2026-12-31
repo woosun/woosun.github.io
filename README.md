@@ -25,11 +25,10 @@ Then open `http://localhost:8000`.
 ```text
 .
 ├── index.html
-├── resource-manager/
-│   └── index.html
+├── student-management/  resource-manager/  yap/  class-video/   # case study pages
 ├── assets/
-│   ├── style.css
-│   └── script.js
+│   ├── style.css, script.js   # home
+│   └── case.css, flow.js      # case study pages
 └── _config.yml
 ```
 
